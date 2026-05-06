@@ -1,0 +1,56 @@
+<div class="admin-container">
+  <!-- Header -->
+  <header class="admin-header">
+    <div class="header-left">
+      <button class="menu-toggle" (click)="toggleSideMenu()">
+        <span *ngIf="isSideMenuOpen">☰</span>
+        <span *ngIf="!isSideMenuOpen">☰</span>
+      </button>
+      <h1 class="app-title">
+        <span class="icon">🧑‍💼</span>
+        Employee Management System
+      </h1>
+    </div>
+    <div class="header-right">
+      <div class="user-info" *ngIf="currentUser">
+        <div class="user-avatar">
+          <img *ngIf="currentUser.profileUrl" [src]="currentUser.profileUrl" alt="Profile">
+          <span *ngIf="!currentUser.profileUrl" class="avatar-placeholder">
+            {{ currentUser.name.charAt(0).toUpperCase() }}
+          </span>
+        </div>
+        <div class="user-details">
+          <span class="user-name">{{ currentUser.name }}</span>
+          <span class="user-role">{{ currentUser.role }}</span>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="logout()" [disabled]="isLoggingOut">
+        <span *ngIf="!isLoggingOut">🚪 Logout</span>
+        <span *ngIf="isLoggingOut">⏳ Logging out...</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="admin-content">
+    <!-- Side Menu -->
+    <aside class="side-menu" [class.collapsed]="!isSideMenuOpen">
+      <nav class="menu-nav">
+        <a 
+          *ngFor="let item of menuItems" 
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          class="menu-item"
+          (click)="setActiveMenu(item.path)"
+        >
+          <span class="menu-icon">{{ item.icon }}</span>
+          <span class="menu-label" *ngIf="isSideMenuOpen">{{ item.label }}</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

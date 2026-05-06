@@ -1,0 +1,128 @@
+<div class="employee-management">
+  <div class="page-header">
+    <h2>👥 Employee Management</h2>
+    <button class="btn-primary" (click)="openAddForm()">
+      <span>➕</span> Add Employee
+    </button>
+  </div>
+
+  <!-- Employee List Table -->
+  <div class="table-container" *ngIf="!showForm">
+    <table class="employee-table">
+      <thead>
+        <tr>
+          <th>Profile</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Salary</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emp of employees">
+          <td>
+            <div class="profile-img">
+              <img *ngIf="emp.profileImageUrl" [src]="emp.profileImageUrl" alt="Profile">
+              <span *ngIf="!emp.profileImageUrl" class="profile-placeholder">
+                {{ emp.name.charAt(0).toUpperCase() }}
+              </span>
+            </div>
+          </td>
+          <td class="name-cell">{{ emp.name }}</td>
+          <td class="email-cell">{{ emp.email }}</td>
+          <td>
+            <span class="badge badge-department">{{ emp.departmentName }}</span>
+          </td>
+          <td class="salary-cell">${{ emp.salary | number }}</td>
+          <td class="action-cell">
+            <button class="btn-icon btn-edit" (click)="openEditForm(emp)" title="Edit">
+              ✏️
+            </button>
+            <button class="btn-icon btn-delete" (click)="deleteEmployee(emp.id)" title="Delete">
+              🗑️
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="employees.length === 0">
+          <td colspan="6" class="no-data">No employees found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Employee Form -->
+  <div class="form-container" *ngIf="showForm">
+    <div class="form-header">
+      <h3>{{ isEditMode ? '✏️ Edit Employee' : '➕ Add New Employee' }}</h3>
+      <button class="btn-close" (click)="closeForm()">✕</button>
+    </div>
+
+    <form class="employee-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Name <span class="required">*</span></label>
+          <input type="text" [(ngModel)]="newEmployee.name" name="name" placeholder="Enter name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email <span class="required">*</span></label>
+          <input type="email" [(ngModel)]="newEmployee.email" name="email" placeholder="Enter email" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Password <span class="required" *ngIf="!isEditMode">*</span>
+            <span class="hint" *ngIf="isEditMode">(Leave blank to keep current)</span>
+          </label>
+          <div class="password-input-wrapper">
+            <input 
+              [type]="showPassword ? 'text' : 'password'" 
+              [(ngModel)]="newEmployee.password" 
+              name="password" 
+              [placeholder]="isEditMode ? 'Leave blank to keep current password' : 'Enter password (min 6 characters)'"
+              [required]="!isEditMode"
+              minlength="6">
+            <button type="button" class="toggle-password-btn" (click)="togglePasswordVisibility()" title="Toggle password visibility">
+              <span *ngIf="!showPassword">👁️</span>
+              <span *ngIf="showPassword">👁️‍🗨️</span>
+            </button>
+          </div>
+          <small class="form-hint">Employee will use this password to login</small>
+        </div>
+
+        <div class="form-group">
+          <label>Salary <span class="required">*</span></label>
+          <input type="number" [(ngModel)]="newEmployee.salary" name="salary" placeholder="Enter salary" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Department <span class="required">*</span></label>
+          <select [(ngModel)]="newEmployee.departmentId" name="department" required>
+            <option [value]="0" disabled>Select Department</option>
+            <option *ngFor="let dept of departments" [value]="dept.id">{{ dept.name }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Profile Image</label>
+        <input type="file" accept="image/*" (change)="onProfileImageSelect($event)" #profileInput>
+        <div *ngIf="profileImagePreview" class="image-preview">
+          <img [src]="profileImagePreview" alt="Preview">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="closeForm()">Cancel</button>
+        <button type="button" class="btn-primary" (click)="saveEmployee()" [disabled]="isLoading">
+          <span *ngIf="!isLoading">{{ isEditMode ? 'Update' : 'Save' }}</span>
+          <span *ngIf="isLoading">⏳ Saving...</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,346 @@
+<div class="container">
+
+  <div class="header-section">
+    <div class="header-content">
+      <div class="header-left">
+        <div class="logo-title-wrapper">
+          <img src="https://i.ytimg.com/vi/IrQ7HiXWR7k/mqdefault.jpg" class="cozentus-logo-header" alt="Cozentus"
+               onerror="this.style.display='none'">
+          <div class="title-group">
+            <h1 class="title">
+              <i class="fa fa-users"></i>
+              Employee Management System
+            </h1>
+            <p class="subtitle">Streamline your workforce operations</p>
+          </div>
+        </div>
+      </div>
+      <div class="header-right">
+        <!-- Show Login button when NOT authenticated -->
+        <button 
+          *ngIf="!isAuthenticated"
+          class="login-nav-btn" 
+          (click)="navigateToLogin()"
+        >
+          <i class="fa fa-sign-in"></i>
+          <span>Login</span>
+        </button>
+
+        <!-- Show User info and Logout when authenticated -->
+        <ng-container *ngIf="isAuthenticated">
+          <div class="user-info" *ngIf="currentUser">
+            <div class="user-avatar">
+              <i class="fa fa-user"></i>
+            </div>
+            <span class="user-name">{{ currentUser.name || currentUser.email }}</span>
+          </div>
+          <button 
+            class="logout-btn" 
+            (click)="logout()"
+            [disabled]="isLoggingOut"
+          >
+            <i class="fa" [ngClass]="isLoggingOut ? 'fa-spinner fa-spin' : 'fa-sign-out'"></i>
+            <span *ngIf="!isLoggingOut">Logout</span>
+            <span *ngIf="isLoggingOut">Logging out...</span>
+          </button>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+
+    <!-- LEFT: FORM -->
+    <div class="card form-card">
+      <div class="card-header">
+        <h2>
+          <i class="fa" [ngClass]="newEmployee.id ? 'fa-edit' : 'fa-user-plus'"></i>
+          {{ newEmployee.id ? 'Edit Employee' : 'Add New Employee' }}
+        </h2>
+      </div>
+
+      <div class="form-group">
+        <label>
+          <i class="fa fa-user"></i>
+          Full Name <span class="required">*</span>
+        </label>
+        <input 
+          type="text" 
+          placeholder="Enter employee name" 
+          [(ngModel)]="newEmployee.name"
+          (blur)="validateField('name')"
+          (input)="validateField('name')"
+          [class.input-error]="formTouched.name && formErrors.name"
+        />
+        <div class="error-message" *ngIf="formTouched.name && formErrors.name">
+          <i class="fa fa-exclamation-circle"></i> {{ formErrors.name }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>
+          <i class="fa fa-envelope"></i>
+          Email Address <span class="required">*</span>
+        </label>
+        <input 
+          type="email" 
+          placeholder="employee@company.com" 
+          [(ngModel)]="newEmployee.email"
+          (blur)="validateField('email')"
+          (input)="validateField('email')"
+          [class.input-error]="formTouched.email && formErrors.email"
+        />
+        <div class="error-message" *ngIf="formTouched.email && formErrors.email">
+          <i class="fa fa-exclamation-circle"></i> {{ formErrors.email }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>
+          <i class="fa fa-lock"></i>
+          Password 
+          <span class="required" *ngIf="!newEmployee.id">*</span>
+          <span *ngIf="newEmployee.id" class="optional-note">(Leave blank to keep current)</span>
+        </label>
+        <div class="password-input-wrapper">
+          <input 
+            [type]="showPasswordHash ? 'text' : 'password'"
+            placeholder="Enter password (min 6 characters)" 
+            [(ngModel)]="newEmployee.passwordHash"
+            (blur)="validateField('passwordHash')"
+            (input)="validateField('passwordHash')"
+            [class.input-error]="formTouched.passwordHash && formErrors.passwordHash"
+          />
+          <button
+            type="button"
+            class="toggle-password-btn"
+            (click)="togglePasswordHashVisibility()"
+            title="Toggle password visibility"
+          >
+            <i class="fa" [ngClass]="showPasswordHash ? 'fa-eye-slash' : 'fa-eye'"></i>
+          </button>
+        </div>
+        <div class="error-message" *ngIf="formTouched.passwordHash && formErrors.passwordHash">
+          <i class="fa fa-exclamation-circle"></i> {{ formErrors.passwordHash }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>
+          <i class="fa fa-dollar"></i>
+          Salary <span class="required">*</span>
+        </label>
+        <input 
+          type="number" 
+          placeholder="Enter salary amount" 
+          [(ngModel)]="newEmployee.salary"
+          (blur)="validateField('salary')"
+          (input)="validateField('salary')"
+          [class.input-error]="formTouched.salary && formErrors.salary"
+        />
+        <div class="error-message" *ngIf="formTouched.salary && formErrors.salary">
+          <i class="fa fa-exclamation-circle"></i> {{ formErrors.salary }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>
+          <i class="fa fa-building"></i>
+          Department <span class="required">*</span>
+        </label>
+        <select 
+          [(ngModel)]="newEmployee.departmentId"
+          (change)="validateField('departmentId')"
+          (blur)="validateField('departmentId')"
+          [class.input-error]="formTouched.departmentId && formErrors.departmentId"
+        >
+          <option value="0" disabled selected>Select Department</option>
+          <option value="1">IT</option>
+          <option value="2">HR</option>
+          <option value="3">Finance</option>
+          <option value="4">Sales</option>
+          <option value="5">Marketing</option>
+        </select>
+        <div class="error-message" *ngIf="formTouched.departmentId && formErrors.departmentId">
+          <i class="fa fa-exclamation-circle"></i> {{ formErrors.departmentId }}
+        </div>
+      </div>
+
+      <!-- Profile Image Upload -->
+      <div class="form-group">
+        <label>
+          <i class="fa fa-camera"></i>
+          Profile Image <span class="required">*</span>
+        </label>
+        <div class="upload-container">
+          <input 
+            type="file" 
+            id="profileImage" 
+            accept="image/*" 
+            (change)="onProfileImageSelect($event)"
+            class="file-input"
+            #profileImageInput
+          />
+          <label 
+            for="profileImage" 
+            class="file-label"
+            [class.input-error]="formTouched.profileImage && formErrors.profileImage"
+          >
+            <i class="fa fa-cloud-upload"></i>
+            <span>Choose Image</span>
+          </label>
+          
+          <!-- Image Preview -->
+          <div *ngIf="profileImagePreview" class="image-preview">
+            <img [src]="profileImagePreview" alt="Profile Preview" />
+            <button type="button" class="remove-btn" (click)="removeProfileImage()" title="Remove Image">
+              <i class="fa fa-times"></i>
+            </button>
+          </div>
+          
+          <div class="error-message" *ngIf="formTouched.profileImage && formErrors.profileImage">
+            <i class="fa fa-exclamation-circle"></i> {{ formErrors.profileImage }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Documents Upload -->
+      <div class="form-group">
+        <label>
+          <i class="fa fa-file-text"></i>
+          Documents <span class="required">*</span>
+          <span class="optional-note">(PDF, DOC, XLS, Images)</span>
+        </label>
+        <div class="upload-container">
+          <input 
+            type="file" 
+            id="documents" 
+            accept=".pdf,.doc,.docx,.xls,.xlsx,image/*" 
+            multiple
+            (change)="onDocumentsSelect($event)"
+            class="file-input"
+            #documentsInput
+          />
+          <label 
+            for="documents" 
+            class="file-label"
+            [class.input-error]="formTouched.documents && formErrors.documents"
+          >
+            <i class="fa fa-paperclip"></i>
+            <span>Attach Documents</span>
+          </label>
+          
+          <!-- Documents List -->
+          <div *ngIf="selectedDocuments.length > 0" class="documents-list">
+            <div *ngFor="let doc of selectedDocuments; let i = index" class="document-item">
+              <i class="fa fa-file-text-o"></i>
+              <span class="doc-name">{{ doc.name }}</span>
+              <span class="doc-size">({{ (doc.size / 1024).toFixed(1) }} KB)</span>
+              <button type="button" class="remove-doc-btn" (click)="removeDocument(i)" title="Remove">
+                <i class="fa fa-times"></i>
+              </button>
+            </div>
+          </div>
+          
+          <div class="error-message" *ngIf="formTouched.documents && formErrors.documents">
+            <i class="fa fa-exclamation-circle"></i> {{ formErrors.documents }}
+          </div>
+        </div>
+      </div>
+
+      <button class="submit-btn" (click)="saveEmployee()">
+        <i class="fa" [ngClass]="newEmployee.id ? 'fa-save' : 'fa-plus-circle'"></i>
+        <span>{{ newEmployee.id ? 'Update Employee' : 'Add Employee' }}</span>
+      </button>
+
+    </div>
+
+    <!-- RIGHT: TABLE -->
+    <div class="card table-card">
+      <div class="card-header">
+        <h2>
+          <i class="fa fa-list-alt"></i>
+          Employee Directory
+        </h2>
+        <span class="employee-count">
+          <i class="fa fa-users"></i>
+          Total: {{ employees.length }}
+        </span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th class="text-center">#</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Salary</th>
+              <th>Department</th>
+              <th class="text-center">Image</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let emp of employees; let i = index" class="table-row">
+              <td class="text-center"><span class="badge">{{ i + 1 }}</span></td>
+              <td class="name-cell">
+                <i class="fa fa-user-circle"></i>
+                {{ emp.name }}
+              </td>
+              <td class="email-cell">
+                <i class="fa fa-envelope-o"></i>
+                {{ emp.email }}
+              </td>
+              <td class="salary-cell">
+                <i class="fa fa-dollar"></i>
+                {{ emp.salary | number:'1.0-0' }}
+              </td>
+              <td><span class="dept-badge">{{ emp.departmentName }}</span></td>
+              
+              <!-- Image Column -->
+              <td class="image-cell">
+                <div *ngIf="emp.profileImage && emp.profileImage !== ''; else noImage">
+                  <img 
+                    [src]="emp.profileImage" 
+                    alt="Profile"
+                    class="profile-thumbnail"
+                    (error)="onImageError($event)"
+                    (click)="openInNewTab(emp.profileImage!)"
+                    title="Click to view full size"
+                  />
+                </div>
+                <ng-template #noImage>
+                  <div class="no-data">
+                    <i class="fa fa-user-circle-o"></i>
+                    <span>No Image</span>
+                  </div>
+                </ng-template>
+              </td>
+
+              <td class="action-cell">
+                <button class="action-btn edit-btn"
+                   (click)="editEmployee(emp)"
+                   title="Edit Employee">
+                  <i class="fa fa-pencil"></i>
+                  <span>Edit</span>
+                </button>
+
+                <button class="action-btn delete-btn"
+                   (click)="deleteEmployee(emp.id!)"
+                   title="Delete Employee">
+                  <i class="fa fa-trash"></i>
+                  <span>Delete</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

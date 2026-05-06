@@ -1,0 +1,89 @@
+<div class="login-container">
+  <!-- Background Decorations -->
+  <div class="bg-decoration decoration-1"></div>
+  <div class="bg-decoration decoration-2"></div>
+  <div class="bg-decoration decoration-3"></div>
+
+  <div class="login-card">
+    <div class="login-header">
+      <div class="logo-container">
+        <img src="https://i.ytimg.com/vi/IrQ7HiXWR7k/mqdefault.jpg" class="cozentus-logo" alt="Cozentus" 
+             onerror="this.src='https://cdn-icons-png.flaticon.com/512/921/921347.png'; this.classList.remove('cozentus-logo'); this.classList.add('logo-fallback');">
+      </div>
+      <h1>Welcome Back</h1>
+      <p class="subtitle">Sign in to access your employee portal</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm" class="login-form">
+      <div class="form-group">
+        <label for="email">
+          <i class="fa fa-envelope"></i>
+          Email Address
+        </label>
+        <div class="input-wrapper">
+          <input
+            type="email"
+            id="email"
+            name="email"
+            [(ngModel)]="loginData.email"
+            placeholder="you@company.com"
+            required
+            email
+            [disabled]="isLoading"
+            class="form-control"
+            autocomplete="email"
+          />
+          <span class="input-icon">
+            <i class="fa fa-user"></i>
+          </span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">
+          <i class="fa fa-lock"></i>
+          Password
+        </label>
+        <div class="input-wrapper">
+          <div class="password-input-wrapper">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              name="password"
+              [(ngModel)]="loginData.password"
+              placeholder="Enter your password"
+              required
+              [disabled]="isLoading"
+              class="form-control"
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              (click)="togglePasswordVisibility()"
+              [disabled]="isLoading"
+              aria-label="Toggle password visibility"
+            >
+              <i class="fa" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        class="btn-login"
+        [disabled]="!loginForm.valid || isLoading"
+      >
+        <span *ngIf="!isLoading" class="btn-content">
+          <i class="fa fa-sign-in"></i>
+          Sign In
+        </span>
+        <span *ngIf="isLoading" class="loading-spinner">
+          <span class="spinner"></span>
+          <span>Signing in...</span>
+        </span>
+      </button>
+    </form>
+  </div>
+</div>

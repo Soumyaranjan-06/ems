@@ -1,0 +1,376 @@
+.working-status {
+  padding: 2rem;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  color: #2d3748;
+}
+
+.header-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.date-picker {
+  padding: 0.75rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Loading State */
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem;
+}
+
+.spinner {
+  font-size: 1.5rem;
+  color: #4A90B8;
+}
+
+/* Status Grid */
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1.5rem;
+}
+
+.status-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: all 0.3s;
+  border-left: 4px solid #cbd5e0;
+}
+
+.status-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.status-card.status-checked-in {
+  border-left-color: #48bb78;
+}
+
+.status-card.status-checked-out {
+  border-left-color: #4299e1;
+}
+
+.status-card.status-not-checked-in {
+  border-left-color: #cbd5e0;
+}
+
+.status-card.status-on-leave {
+  border-left-color: #ed8936;
+}
+
+.card-header {
+  padding: 1.5rem;
+  background: #f7fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.employee-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.profile-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.profile-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-placeholder {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2C5F7C 0%, #4A90B8 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.employee-details h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.125rem;
+  color: #2d3748;
+}
+
+.employee-details p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #718096;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.status-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.status-badge, .location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.status-badge {
+  background: #e2e8f0;
+  color: #2d3748;
+}
+
+.status-checked-in .status-badge {
+  background: #c6f6d5;
+  color: #22543d;
+}
+
+.status-checked-out .status-badge {
+  background: #bee3f8;
+  color: #2c5282;
+}
+
+.status-not-checked-in .status-badge {
+  background: #fed7d7;
+  color: #742a2a;
+}
+
+.status-on-leave .status-badge {
+  background: #feebc8;
+  color: #7c2d12;
+}
+
+.location-badge {
+  background: #e9d8fd;
+  color: #44337a;
+}
+
+.status-icon, .location-icon {
+  font-size: 1rem;
+}
+
+.summary-stats {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: #f7fafc;
+  border-radius: 8px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.stat-value.active-badge {
+  font-size: 0.875rem;
+  color: #22543d;
+  background: #c6f6d5;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+/* Sessions Details */
+.sessions-details {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.sessions-details h4 {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.875rem;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.session-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  background: #f7fafc;
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+
+.session-number {
+  font-weight: 600;
+  color: #4A90B8;
+  min-width: 20px;
+}
+
+.session-time {
+  color: #4a5568;
+}
+
+.session-separator {
+  color: #a0aec0;
+}
+
+.session-hours {
+  margin-left: auto;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.no-sessions {
+  text-align: center;
+  padding: 2rem;
+  color: #a0aec0;
+  font-style: italic;
+}
+
+.no-sessions p {
+  margin: 0;
+}
+
+/* Leave Reason */
+.leave-reason {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: #fef5e7;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: #7c2d12;
+}
+
+.leave-reason strong {
+  color: #7c2d12;
+}
+
+/* Working Status Remarks */
+.working-status-remarks {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: #e6f7ff;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: #0c5460;
+}
+
+.working-status-remarks strong {
+  color: #0c5460;
+}
+
+/* Status Classes for Work From Home */
+.status-card.status-work-from-home {
+  border-left-color: #f6ad55;
+}
+
+.status-work-from-home .status-badge {
+  background: #feebc8;
+  color: #7c2d12;
+}
+
+/* Status Classes for Absent */
+.status-card.status-absent {
+  border-left-color: #fc8181;
+}
+
+.status-absent .status-badge {
+  background: #fed7d7;
+  color: #742a2a;
+}
+
+/* No Data */
+.no-data {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem;
+  color: #a0aec0;
+}
+
+.no-data .icon {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.no-data p {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .working-status {
+    padding: 1rem;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .status-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-stats {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}

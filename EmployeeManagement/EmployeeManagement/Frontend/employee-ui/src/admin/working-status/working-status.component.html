@@ -1,0 +1,101 @@
+<div class="working-status">
+  <div class="page-header">
+    <h2>📊 Employee Working Status</h2>
+    <div class="header-actions">
+      <input 
+        type="date" 
+        [(ngModel)]="selectedDate" 
+        (change)="onDateChange()"
+        class="date-picker"
+      >
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner">⏳ Loading...</div>
+  </div>
+
+  <!-- Status Cards Grid -->
+  <div *ngIf="!isLoading" class="status-grid">
+    <div *ngFor="let summary of attendanceSummaries" class="status-card" [ngClass]="getStatusClass(summary.currentStatus)">
+      <div class="card-header">
+        <div class="employee-info">
+          <div class="profile-img">
+            <img *ngIf="summary.profileImageUrl" [src]="summary.profileImageUrl" alt="Profile">
+            <span *ngIf="!summary.profileImageUrl" class="profile-placeholder">
+              {{ summary.employeeName.charAt(0).toUpperCase() }}
+            </span>
+          </div>
+          <div class="employee-details">
+            <h3>{{ summary.employeeName }}</h3>
+            <p>{{ summary.departmentName }} - {{ summary.designation }}</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card-body">
+        <div class="status-row">
+          <div class="status-badge">
+            <span class="status-icon">{{ getStatusIcon(summary.currentStatus) }}</span>
+            <span class="status-text">{{ summary.currentStatus }}</span>
+          </div>
+        </div>
+
+        <div *ngIf="summary.currentStatus === 'On Leave' && summary.leaveReason" class="leave-reason">
+          <strong>Reason:</strong> {{ summary.leaveReason }}
+        </div>
+
+        <div *ngIf="summary.workingStatusRemarks" class="working-status-remarks">
+          <strong>Remarks:</strong> {{ summary.workingStatusRemarks }}
+        </div>
+
+        <div class="summary-stats">
+          <div class="stat-item">
+            <span class="stat-label">First Check-In:</span>
+            <span class="stat-value">{{ summary.firstCheckInTime ? (summary.firstCheckInTime | date: 'shortTime') : '-' }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Last Check-Out:</span>
+            <span class="stat-value">{{ summary.lastCheckOutTime ? (summary.lastCheckOutTime | date: 'shortTime') : '-' }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Sessions:</span>
+            <span class="stat-value">{{ summary.checkInCount || summary.sessions.length }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Total Hours:</span>
+            <span class="stat-value">{{ getTotalHoursDisplay(summary.totalHours) }}</span>
+          </div>
+          <div class="stat-item" *ngIf="summary.hasActiveCheckIn">
+            <span class="stat-label">Status:</span>
+            <span class="stat-value active-badge">🟢 Currently In</span>
+          </div>
+        </div>
+
+        <!-- Sessions Details -->
+        <div *ngIf="summary.sessions.length > 0" class="sessions-details">
+          <h4>Sessions</h4>
+          <div class="session-list">
+            <div *ngFor="let session of summary.sessions; let i = index" class="session-item">
+              <span class="session-number">{{ i + 1 }}</span>
+              <span class="session-time">{{ session.checkInTime || '-' }}</span>
+              <span class="session-separator">→</span>
+              <span class="session-time">{{ session.checkOutTime || '-' }}</span>
+              <span class="session-hours">{{ getTotalHoursDisplay(session.totalHours) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="summary.sessions.length === 0" class="no-sessions">
+          <p>No check-in records for this date</p>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="attendanceSummaries.length === 0" class="no-data">
+      <span class="icon">📭</span>
+      <p>No employees found</p>
+    </div>
+  </div>
+</div>
