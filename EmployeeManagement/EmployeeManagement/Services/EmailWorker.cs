@@ -41,6 +41,7 @@ namespace EmployeeManagement.Services
             return Task.CompletedTask;
         }
 
+        //send email
         private void SendEmail(EmployeeMessage emp)
         {
             var host = _config["Smtp:Host"];
